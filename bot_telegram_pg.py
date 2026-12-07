@@ -1,15 +1,12 @@
 import io
 import os
 import re
+import threading
 import time
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import pandas as pd
 import telebot
-from telebot import apihelper
 
-# Proxy obrigatório para contas gratuitas do PythonAnywhere
-apihelper.proxy = {"https": "http://proxy.server:3128"}
-
-# Token gerado pelo BotFather para @Consulta_PG_bot
 TOKEN = "9213044179:AAFLDGErSC2HFB77rxavj0YtFmC6469k2vg"
 bot = telebot.TeleBot(TOKEN)
 
@@ -67,7 +64,7 @@ def boas_vindas(message):
 def consultar_pgs(message):
     df = obter_base()
     if df.empty:
-        bot.reply_to(message, "⚠️ Arquivo `base_pgs.xlsx` não encontrado na pasta do bot.", parse_mode="Markdown")
+        bot.reply_to(message, "⚠️ Arquivo `base_pgs.xlsx` não encontrado.", parse_mode="Markdown")
         return
 
     tokens = re.findall(r"\b(?:C\d{6}|\d{8})\b", message.text.upper())
@@ -128,12 +125,25 @@ def consultar_pgs(message):
             parse_mode="Markdown"
         )
 
+class HealthCheckHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot Consulta PG Online")
+    def log_message(self, format, *args):
+        pass
+
+def iniciar_servidor_web():
+    porta = int(os.environ.get("PORT", 8080))
+    HTTPServer(("0.0.0.0", porta), HealthCheckHandler).serve_forever()
+
 if __name__ == "__main__":
+    threading.Thread(target=iniciar_servidor_web, daemon=True).start()
     obter_base()
-    print("Bot @Consulta_PG_bot rodando! Pressione Ctrl+C para parar.")
+    print("Bot @Consulta_PG_bot rodando!")
     while True:
         try:
             bot.infinity_polling(timeout=30, long_polling_timeout=30)
         except Exception as e:
-            print(f"Erro de conexão ({e}), reconectando em 5s...")
+            print(f"Erro ({e}), reconectando em 5s...")
             time.sleep(5)
