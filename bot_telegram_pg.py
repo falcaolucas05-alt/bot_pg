@@ -53,9 +53,8 @@ def gerar_kml(registros):
 def boas_vindas(message):
     df = obter_base()
     texto = (
-        f"⚡ *Consulta de PG* ⚡\n"
-        "Envie o ódigos do PG"
-            )
+        f"⚡ *Informe o número do poste:* ⚡\n"
+         )
     bot.reply_to(message, texto, parse_mode="Markdown")
 
 @bot.message_handler(func=lambda m: True)
@@ -97,7 +96,7 @@ def consultar_pgs(message):
         lat, lon = item["LATITUDE"], item["LONGITUDE"]
         link_maps = f"https://www.google.com/maps?q={lat},{lon}"
         msg = (
-            f"📍 *PG {item['PG']}*\n"
+            f" *Poste {item['PG']}*\n"
             f"Lat: `{lat}` | Lon: `{lon}`\n"
             f"🗺️ [Abrir no Google Maps]({link_maps})"
         )
