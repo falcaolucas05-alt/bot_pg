@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import pandas as pd
 import telebot
 
-TOKEN = "9213044179:AAFLDGErSC2HFB77rxavj0YtFmC6469k2vg"
+TOKEN = "9213044179:AAHgA-J4IBdouXHGc-ynJZH8rFeIu0u6O9U"
 bot = telebot.TeleBot(TOKEN)
 
 PASTA_ATUAL = os.path.dirname(os.path.abspath(__file__))
