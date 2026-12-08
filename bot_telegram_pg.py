@@ -106,7 +106,7 @@ def gerar_kml(registros):
 </kml>"""
 
 
-@bot.message_handler(commands=["start", "help"])
+@bot.message_handler(commands=["Localizar", "help"])
 def boas_vindas(message):
     df = obter_base()
     texto = (
