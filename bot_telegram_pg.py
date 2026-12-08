@@ -111,7 +111,7 @@ def boas_vindas(message):
     df = obter_base()
     texto = (
         f"⚡ *Informe o número do poste:* ⚡\n"
-        f"\n\n"
+        f"\n"
         "Envie um ou vários códigos de PG"
     )
     bot.reply_to(message, texto, parse_mode="Markdown")
@@ -164,9 +164,9 @@ def consultar_pgs(message):
         lat, lon = item["LATITUDE"], item["LONGITUDE"]
         link_maps = f"https://www.google.com/maps?q={lat},{lon}"
         msg = (
-            f"📍 *PG {item['PG']}*\n"
+            f"📍 *PG {item['PG']}*\n\n"
             f"🏙️ Município: *{item['MUNICIPIO']}*\n"
-            f"🌐 Lat: `{lat}` | Lon: `{lon}`\n"
+            f"🌐 Lat,Lon:`{lat}` | `{lon}`\n"
             f"🗺️ [Abrir no Google Maps]({link_maps})"
         )
         bot.reply_to(message, msg, parse_mode="Markdown", disable_web_page_preview=True)
