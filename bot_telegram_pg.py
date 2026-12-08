@@ -164,8 +164,8 @@ def consultar_pgs(message):
         lat, lon = item["LATITUDE"], item["LONGITUDE"]
         link_maps = f"https://www.google.com/maps?q={lat},{lon}"
         msg = (
-            f" *PG {item['PG']}*\n\n"
-            f"🏙️ Município: *{item['MUNICIPIO']}*\n"
+            f" *📌 PG {item['PG']}*\n\n"
+            f"🏙️ Município: *{item['MUNICIPIO']}*\n\n"
             f"🌐 Lat/Lon:`{lat}` `{lon}`\n"
             f"🗺️ [Abrir no Google Maps]({link_maps})"
         )
