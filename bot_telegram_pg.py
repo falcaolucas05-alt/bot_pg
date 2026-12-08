@@ -110,10 +110,9 @@ def gerar_kml(registros):
 def boas_vindas(message):
     df = obter_base()
     texto = (
-        f"⚡ *Consulta de PGs Ativa*\n"
-        f"Base carregada com *{len(df)}* PGs.\n\n"
-        "Envie um ou vários códigos de PG (ex: `C252255` ou uma lista separada por espaço/linha) "
-        "para receber o município, a localização no Google Maps, o pino no Telegram e o arquivo `.kml`."
+        f"⚡ *Informe o número do poste:* ⚡\n"
+        f"\n\n"
+        "Envie um ou vários códigos de PG"
     )
     bot.reply_to(message, texto, parse_mode="Markdown")
 
