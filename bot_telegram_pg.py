@@ -112,7 +112,7 @@ def boas_vindas(message):
     texto = (
         f"⚡ *Informe o número do poste:* ⚡\n"
         f"\n"
-        "⚠️ ATENÇÃO AINDA EM FASE DE TESTE SEU LIXO ⚠️"
+        "⚠️ ATENÇÃO, AINDA EM FASE DE TESTE ⚠️"
     )
     bot.reply_to(message, texto, parse_mode="Markdown")
 
