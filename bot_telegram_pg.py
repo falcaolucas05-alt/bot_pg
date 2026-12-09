@@ -110,7 +110,7 @@ def gerar_kml(registros):
 def boas_vindas(message):
     df = obter_base()
     texto = (
-        f"⚡ *Informe o número do poste:* ⚡\n"
+        f"⚡*Informe o número do poste:*⚡\n"
         f"\n"
         "⚠️ ATENÇÃO, AINDA EM FASE DE TESTE ⚠️"
     )
